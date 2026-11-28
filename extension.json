@@ -3,14 +3,19 @@
 	"uuid": "7ec168c64f7d4a999d5197a42e591a6b",
 	"displayName": "JLCEDA AI Agent",
 	"description": "通过本地 WebSocket Broker 安全地执行 AI 发起的 EDA 操作",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"publisher": "Local Development",
 	"engines": {
-		"eda": "^4.0.0"
+		"eda": "^4.1.0"
 	},
 	"license": "MIT",
 	"categories": "Other",
-	"keywords": ["AI", "MCP", "WebSocket", "Automation"],
+	"keywords": [
+		"AI",
+		"MCP",
+		"WebSocket",
+		"Automation"
+	],
 	"activationEvents": {
 		"onStartupFinished": true
 	},
@@ -22,8 +27,16 @@
 				"id": "JLCEDA AI",
 				"title": "JLCEDA AI",
 				"menuItems": [
-					{"id": "Reconnect", "title": "重新连接", "registerFn": "reconnect"},
-					{"id": "Status", "title": "连接状态", "registerFn": "showStatus"}
+					{
+						"id": "Reconnect",
+						"title": "重新连接",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "Status",
+						"title": "连接状态",
+						"registerFn": "showStatus"
+					}
 				]
 			}
 		],
@@ -32,8 +45,16 @@
 				"id": "JLCEDA AI",
 				"title": "JLCEDA AI",
 				"menuItems": [
-					{"id": "Reconnect", "title": "重新连接", "registerFn": "reconnect"},
-					{"id": "Status", "title": "连接状态", "registerFn": "showStatus"}
+					{
+						"id": "Reconnect",
+						"title": "重新连接",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "Status",
+						"title": "连接状态",
+						"registerFn": "showStatus"
+					}
 				]
 			}
 		],
@@ -42,8 +63,16 @@
 				"id": "JLCEDA AI",
 				"title": "JLCEDA AI",
 				"menuItems": [
-					{"id": "Reconnect", "title": "重新连接", "registerFn": "reconnect"},
-					{"id": "Status", "title": "连接状态", "registerFn": "showStatus"}
+					{
+						"id": "Reconnect",
+						"title": "重新连接",
+						"registerFn": "reconnect"
+					},
+					{
+						"id": "Status",
+						"title": "连接状态",
+						"registerFn": "showStatus"
+					}
 				]
 			}
 		]

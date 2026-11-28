@@ -9,3 +9,7 @@ export const RECONNECT_DELAY_MS = 3_000;
 // can return a structured error instead of leaving the broker to time out.
 export const COMMAND_TIMEOUT_MS = 25_000;
 export const CAPABILITIES = ['schematic', 'pcb', 'capture', 'drc'] as const;
+
+// JLCEDA v4.1 exposes explicit readiness APIs. Keep a bounded wait so startup
+// does not race the editor while retaining the broker's reconnect behavior.
+export const PROJECT_READY_TIMEOUT_MS = 60_000;

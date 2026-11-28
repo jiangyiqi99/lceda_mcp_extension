@@ -1,6 +1,6 @@
 {
 	"name": "jlceda-ai-agent-extension",
-	"version": "0.4.0",
+	"version": "0.5.0",
 	"private": true,
 	"type": "module",
 	"description": "JLCEDA execution agent for the stateless AI MCP backend",
@@ -15,7 +15,7 @@
 		"build": "npm run generate:api && npm run audit:api && node ./build/build.mjs"
 	},
 	"devDependencies": {
-		"@jlceda/pro-api-types": "0.4.15",
+		"@jlceda/pro-api-types": "0.4.30",
 		"esbuild": "^0.28.2",
 		"jszip": "^3.10.1",
 		"typescript": "^5.7.3"

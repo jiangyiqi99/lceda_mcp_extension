@@ -1,5 +1,5 @@
 import { dispatchCommand } from './commands';
-import { BROKER_WS_URL } from './config';
+import { BROKER_WS_URL, PROJECT_READY_TIMEOUT_MS } from './config';
 import { CommandError } from './utils/validation';
 import { BrokerClient } from './websocket/client';
 import type { ProjectIdentity } from './websocket/protocol';
@@ -43,8 +43,19 @@ const SCHEMATIC_MUTATIONS = new Set([
 	'schematic.auto_layout', 'schematic.auto_route',
 ]);
 
+async function waitForCurrentProject(): Promise<Awaited<ReturnType<typeof eda.dmt_Project.getCurrentProjectInfo>>> {
+	let current = await eda.dmt_Project.getCurrentProjectInfo();
+	try {
+		await eda.dmt_Project.waitForReady(undefined, PROJECT_READY_TIMEOUT_MS);
+		current = await eda.dmt_Project.getCurrentProjectInfo();
+	} catch {
+		// Keep compatibility with older 4.0 clients that do not expose readiness APIs.
+	}
+	return current;
+}
+
 async function getCurrentProject(): Promise<ProjectIdentity> {
-	const project = await eda.dmt_Project.getCurrentProjectInfo();
+	const project = await waitForCurrentProject();
 	if (!project) {
 		throw new CommandError(
 			'NO_ACTIVE_PROJECT',
